@@ -163,6 +163,8 @@ describe("Property 24: Handoff Code Format Validation", () => {
       HANDOFF_CODE_REGEX.test("ps_0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"),
     ).toBe(false);
     expect(HANDOFF_CODE_REGEX.test("hc_0123456789abcdef")).toBe(false);
+    expect(isValidHandoffCode("hc_Q2h4b0x3TjVtV3pYc1RkV2xBZ0p1cG9mQ2t1dlhZ123")).toBe(true);
+    expect(isValidPaymentSession("ps_Q2h4b0x3TjVtV3pYc1RkV2xBZ0p1cG9mQ2t1dlhZ123")).toBe(true);
   });
 });
 
