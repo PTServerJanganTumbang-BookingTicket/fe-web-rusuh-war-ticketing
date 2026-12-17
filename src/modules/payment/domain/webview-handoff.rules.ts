@@ -28,20 +28,18 @@ import type { WebViewMessage } from "./webview-handoff.model";
 /* ========================================================================== */
 
 /**
- * Regex untuk validasi format handoff code: hc_{64 hex}
+ * Regex untuk validasi format handoff code: hc_{64 hex} atau hc_{43 base64url} (payment-api random256)
  *
  * ADR-007 §2: Kode serah-terima (hc_…, 256 bit)
- * Format: prefix "hc_" diikuti 64 karakter hex (256 bit)
  */
-export const HANDOFF_CODE_REGEX = /^hc_[a-f0-9]{64}$/;
+export const HANDOFF_CODE_REGEX = /^hc_(?:[a-f0-9]{64}|[A-Za-z0-9_-]{43})$/;
 
 /**
- * Regex untuk validasi format payment session: ps_{64 hex}
+ * Regex untuk validasi format payment session: ps_{64 hex} atau ps_{43 base64url} (payment-api random256)
  *
  * ADR-007 §4: Payment session (ps_…, 256 bit)
- * Format: prefix "ps_" diikuti 64 karakter hex (256 bit)
  */
-export const PAYMENT_SESSION_REGEX = /^ps_[a-f0-9]{64}$/;
+export const PAYMENT_SESSION_REGEX = /^ps_(?:[a-f0-9]{64}|[A-Za-z0-9_-]{43})$/;
 
 /* ========================================================================== */
 /*                         Handoff Configuration                              */
