@@ -61,6 +61,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
 
+  // cek deploy 
+  
   return (
     <html lang="id" className={`${poppins.variable} ${batik.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
